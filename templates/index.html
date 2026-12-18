@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}MiPhi — Decoding the Pitch{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow mono">// tactical scribbles, data &amp; explainers</p>
+  <h1>Decoding the <span class="underline-amber">Pitch</span>.</h1>
+  <p class="hero-copy">
+    I'm James—an analytics engineer exploring football data, scouting archetypes, and interesting corners of the web.
+    This site is my public notebook for blog posts, small projects, and curated bookmarks.
+  </p>
+  <div class="hero-actions">
+    <a href="{{ url_for('explainers') }}" class="btn btn-amber">[ Explore Explainers ]</a>
+    <a href="{{ url_for('blog') }}" class="btn btn-ghost">[ Read Blog ]</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>Recent Notes</h2>
+    <a href="{{ url_for('blog') }}" class="mono link-amber">all posts &rarr;</a>
+  </div>
+  <div class="card-grid">
+    {% for post in posts %}
+    <a href="{{ url_for('post', slug=post.slug) }}" class="card">
+      <div class="card-meta mono">{{ post.date_str }}</div>
+      <h3>{{ post.title }}</h3>
+      <p>{{ post.summary }}</p>
+      <div class="tags">
+        {% for tag in post.tags %}
+        <span class="tag">#{{ tag }}</span>
+        {% endfor %}
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>Curated Explainers</h2>
+    <a href="{{ url_for('explainers') }}" class="mono link-amber">all bookmarks &rarr;</a>
+  </div>
+  <div class="card-grid">
+    {% for item in bookmarks %}
+    <a href="{{ item.url }}" target="_blank" rel="noopener" class="card">
+      <div class="card-meta mono">{{ item.category }} &nearr;</div>
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.blurb }}</p>
+      <div class="tags">
+        {% for tag in item.tags %}
+        <span class="tag">#{{ tag }}</span>
+        {% endfor %}
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

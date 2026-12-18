@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Explainers &amp; Bookmarks — MiPhi{% endblock %}
+{% block content %}
+<section class="section">
+  <p class="eyebrow mono">// curated library</p>
+  <h1>Explainers &amp; Bookmarks</h1>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" data-tag="all">[ All ]</button>
+    {% for tag in all_tags %}
+    <button class="filter-btn" data-tag="{{ tag }}">#{{ tag }}</button>
+    {% endfor %}
+  </div>
+
+  <div class="graph-placeholder">
+    <span class="mono">// Graph view (coming soon)</span>
+    <p>Future interactive node-link map powered by <code>related</code> IDs in <code>bookmarks.yaml</code>.</p>
+  </div>
+
+  <div class="card-grid" id="bookmark-grid">
+    {% for item in bookmarks %}
+    <a href="{{ item.url }}" target="_blank" rel="noopener" class="card bookmark-card" data-tags="{{ item.tags | join(',') }}">
+      <div class="card-meta mono">{{ item.category }} &nearr;</div>
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.blurb }}</p>
+      <div class="tags">
+        {% for tag in item.tags %}
+        <span class="tag">#{{ tag }}</span>
+        {% endfor %}
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/filter.js') }}"></script>
+{% endblock %}

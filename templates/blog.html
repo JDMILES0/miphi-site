@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Blog — MiPhi{% endblock %}
+{% block content %}
+<section class="section">
+  <p class="eyebrow mono">// thoughts &amp; notes</p>
+  <h1>Blog</h1>
+  <div class="card-grid">
+    {% for post in posts %}
+    <a href="{{ url_for('post', slug=post.slug) }}" class="card">
+      <div class="card-meta mono">{{ post.date_str }}</div>
+      <h3>{{ post.title }}</h3>
+      <p>{{ post.summary }}</p>
+      <div class="tags">
+        {% for tag in post.tags %}
+        <span class="tag">#{{ tag }}</span>
+        {% endfor %}
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

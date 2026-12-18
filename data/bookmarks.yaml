@@ -1,0 +1,20 @@
+items:
+  - id: gps-ciechanowski
+    title: "GPS"
+    url: "https://ciechanow.ski/gps"
+    category: "explainers"
+    tags: ["interactive", "engineering", "diagrams", "physics"]
+    blurb: >
+      Provides an easy-to-understand overview of how GPS works, complete with some great interactive diagrams.
+      Much more information has been added since I first read this piece, so of course I’ll be back.
+    related: ["turing-machines"]
+
+  - id: turing-machines
+    title: "Turing Machines"
+    url: "https://aturingmachine.com/"
+    category: "explainers"
+    tags: ["computer-science", "hardware", "diy", "history"]
+    blurb: >
+      During university I became obsessed with two things: Conway’s Game of Life and the Turing Test.
+      This creator has built a faithful copy of Turing’s pre-war design, albeit using modern electronic parts and a whiteboard pen, of course.
+    related: ["gps-ciechanowski"]

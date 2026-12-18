@@ -1,0 +1,39 @@
+backend:
+  name: github
+  repo: JDMILES0/miphi-site
+  branch: main
+
+media_folder: "static/images/uploads"
+public_folder: "/static/images/uploads"
+
+collections:
+  - name: "posts"
+    label: "Blog Posts"
+    folder: "content/posts"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Date", name: "date", widget: "datetime", format: "YYYY-MM-DD", time_format: false }
+      - { label: "Summary", name: "summary", widget: "text", required: false }
+      - { label: "Tags", name: "tags", widget: "list", default: ["football"] }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "bookmarks_data"
+    label: "Explainers & Bookmarks"
+    files:
+      - name: "bookmarks"
+        label: "bookmarks.yaml"
+        file: "data/bookmarks.yaml"
+        fields:
+          - label: "Bookmarks"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "ID (unique slug)", name: "id", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "URL", name: "url", widget: "string" }
+              - { label: "Category", name: "category", widget: "string", default: "explainers" }
+              - { label: "Tags", name: "tags", widget: "list" }
+              - { label: "Blurb", name: "blurb", widget: "text" }
+              - { label: "Related IDs", name: "related", widget: "list", required: false }

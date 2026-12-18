@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} — MiPhi{% endblock %}
+{% block content %}
+<article class="prose">
+  <a href="{{ url_for('blog') }}" class="mono link-amber">&larr; back to blog</a>
+  <p class="card-meta mono" style="margin-top: 1.5rem;">{{ post.date_str }}</p>
+  <h1>{{ post.title }}</h1>
+  <div class="tags" style="margin-bottom: 2rem;">
+    {% for tag in post.tags %}
+    <span class="tag">#{{ tag }}</span>
+    {% endfor %}
+  </div>
+  <div class="prose-body">
+    {{ post.html | safe }}
+  </div>
+</article>
+{% endblock %}
